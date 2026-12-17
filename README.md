@@ -26,7 +26,8 @@ A free account is enough.
 4. **Add the build recipe.** Uploading by dragging usually skips the hidden `.github` folder, so add it by hand:
    **Add file** → **Create new file**. For the name, type exactly `.github/workflows/build.yml`.
    Open `SETUP-build.yml` from the unzipped folder in a text editor, copy all of it, paste it in, and click **Commit changes**.
-5. **Wait about 10 minutes.** Open the **Actions** tab to watch it. When the run has a green check,
+5. **Wait about 10 minutes.** The Windows and Intel Mac downloads are published first. The Apple Silicon
+   download is added to the same release when GitHub has a free Apple Silicon machine, which sometimes takes longer. Open the **Actions** tab to watch it. When the run has a green check,
    go to the repo's main page → **Releases** (right side). Your downloads are there.
 
 Every time you change a file on GitHub, it builds a new version automatically.
@@ -40,7 +41,7 @@ Every time you change a file on GitHub, it builds a new version automatically.
 |---|---|---|
 | Windows | `EventRoundup-Windows.exe` | Double-click it. Optional: move it into Documents and pin it to Start. |
 | Mac with Apple Silicon (M1 or newer) | `EventRoundup-Mac-AppleSilicon.zip` | Double-click the zip, then drag **Event Roundup** into **Applications**. |
-| Intel Mac | `EventRoundup-Mac-Intel.zip` | Same as above. |
+| Intel Mac | `EventRoundup-Mac-Intel.zip` | Same as above. This one also runs on Apple Silicon Macs (macOS may offer to install Rosetta the first time), so use it if the Apple Silicon file isn't there yet. |
 
 Not sure which Mac you have? Apple menu → **About This Mac**. If it says "Chip: Apple M…", you have Apple Silicon.
 

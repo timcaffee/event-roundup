@@ -1,0 +1,203 @@
+{
+ "data": [
+  {
+   "type": "EventInstance",
+   "id": "9001",
+   "attributes": {
+    "starts_at": "2027-01-03T16:30:00Z",
+    "ends_at": "2027-01-03T17:45:00Z",
+    "all_day_event": false,
+    "location": "Sanctuary",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9001"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "1"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9002",
+   "attributes": {
+    "starts_at": "2027-01-03T18:15:00Z",
+    "ends_at": "2027-01-03T19:30:00Z",
+    "all_day_event": false,
+    "location": "Fellowship Hall",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9002"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "2"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9003",
+   "attributes": {
+    "starts_at": "2027-01-06T01:00:00Z",
+    "ends_at": "2027-01-06T02:30:00Z",
+    "all_day_event": false,
+    "location": "Room 201",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9003"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "3"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9006",
+   "attributes": {
+    "starts_at": "2027-01-06T00:00:00Z",
+    "ends_at": "2027-01-06T01:00:00Z",
+    "all_day_event": false,
+    "location": "Board Room",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9006"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "6"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9004",
+   "attributes": {
+    "starts_at": "2027-01-09T00:00:00Z",
+    "ends_at": "2027-01-10T18:00:00Z",
+    "all_day_event": false,
+    "location": "Camp Wildwood",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9004"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "4"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9005",
+   "attributes": {
+    "starts_at": "2027-01-09T14:00:00Z",
+    "ends_at": "2027-01-09T15:30:00Z",
+    "all_day_event": false,
+    "location": "Fellowship Hall",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9005"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "5"
+     }
+    }
+   }
+  }
+ ],
+ "included": [
+  {
+   "type": "Event",
+   "id": "1",
+   "attributes": {
+    "name": "Sunday Worship",
+    "summary": "",
+    "description": "<p>Join us for worship, kids programming for all ages, and coffee in the lobby.</p>",
+    "registration_url": "",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "2",
+   "attributes": {
+    "name": "Newcomers Lunch",
+    "summary": "New here? Join us this Sunday at 12:30 PM for a delicous lunch and a chance to meet our pastors.",
+    "description": "",
+    "registration_url": "https://demochurch.churchcenter.com/registrations/events/103",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "3",
+   "attributes": {
+    "name": "Women's Bible Study Kickoff",
+    "summary": "Kick off our spring study of Philippians on Wednesday night. Childcare provided.",
+    "description": "",
+    "registration_url": "https://demochurch.churchcenter.com/registrations/events/104",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "6",
+   "attributes": {
+    "name": "Elders Meeting",
+    "summary": "",
+    "description": "Private.",
+    "registration_url": "",
+    "visible_in_church_center": false,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "4",
+   "attributes": {
+    "name": "Winter Youth Retreat",
+    "summary": "",
+    "description": "<p>Grades 6&ndash;12. We leave the church Friday at 6 PM and return Saturday at noon.</p>",
+    "registration_url": "https://demochurch.churchcenter.com/registrations/events/102",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "5",
+   "attributes": {
+    "name": "Men's Breakfast",
+    "summary": "Pancakes, coffee and a short devotional. All men welcome!",
+    "description": "",
+    "registration_url": "https://demochurch.churchcenter.com/registrations/events/101",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": "",
+    "featured": true
+   }
+  }
+ ],
+ "links": {},
+ "meta": {
+  "total_count": 6
+ }
+}

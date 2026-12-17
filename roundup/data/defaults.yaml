@@ -1,0 +1,81 @@
+# Copy this file to config.yaml and edit. Secrets (API keys, calendar URLs) go in .env, not here.
+
+church_name: Evanston Vineyard
+website: https://evanstonvineyard.org
+timezone: America/Chicago
+
+# Which events go in the email
+window_start_weekday: 6        # 0=Mon ... 6=Sun. Default run covers the next week starting this day.
+days_ahead: 7                  # default length when you don't pick an end date
+include_events_without_registration: true   # false = only events with a signup link
+
+pco_calendar:
+  only_church_center_visible: true   # skip events hidden from Church Center
+  only_approved: true                # skip events still pending approval
+
+# When the same event has a different name in another app, map it here.
+# Left side: any app's name. Right side: the name it should be treated as.
+name_aliases:
+  # "Mens Bfast": "Men's Breakfast"
+
+checks:
+  name_match_threshold: 0.6     # 0-1. Lower = looser matching of names across apps
+  require_google_match: true    # warn when a PCO event isn't on Google Calendar
+  require_registration: false   # error when an included event has no registration link
+  ignore_google_events:         # Google-only events that shouldn't be flagged (substring match)
+    - staff meeting
+    - office closed
+
+# Event suggestions ("Find events" in the app, --suggest on the command line)
+suggestions:
+  threshold: 2                 # score needed to be pre-ticked
+  routine_min_dates: 3         # on this many dates in the next 5 weeks = a weekly routine
+  internal_keywords:           # names containing these look internal and aren't suggested
+    - staff
+    - elders
+    - deacons
+    - board meeting
+    - rehearsal
+    - practice
+    - setup
+    - teardown
+    - cleaning
+    - walkthrough
+    - planning meeting
+    - office hours
+    - private
+    - tech team
+  # weights:                   # fine-tune the scoring (defaults shown)
+  #   registration_open: 3
+  #   registration_full: -2
+  #   featured: 2
+  #   has_description: 1
+  #   no_description: -1
+  #   multi_day: 1
+  #   routine: -4
+  #   internal: -5
+  #   google_only: -2
+  #   past_include: 5
+  #   past_exclude: -6
+
+# Template copy. Subject, preview, intro and closing can use:
+#   {church} {dates} (e.g. January 3–17) {heading} (“week of Jan 3” or the dates) {week_of}
+#   {first} (first event) {more} {and_more} (“ + 3 more”) {count}
+copy:
+  subject: "Coming up at {church}: {first}{and_more}"
+  preview_text: "{first} and {more} more coming up. Save your spot today."
+  intro: "Here's what's coming up. Tap any event to save your spot."
+  closing: "See you soon!"
+  register_button: Register
+  full_button: Join the waitlist
+  details_button: Details
+  description_max_chars: 220
+  brand_color: "#2d35a2"     # Royal Blue (style guide)
+  use_brand_artwork: true     # Evanston Vineyard wordmark, icon and grid in the email
+  show_images: false
+
+mailchimp:
+  audience_id: "abc123def4"      # Mailchimp -> Audience -> Settings -> Audience name and defaults
+  # segment_id: 12345            # optional saved segment/tag
+  from_name: Evanston Vineyard
+  reply_to: office@evanstonvineyard.org

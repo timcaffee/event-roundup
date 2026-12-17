@@ -1,0 +1,34 @@
+{{ church | upper }}
+Coming up: {{ heading }}
+
+{% if intro %}
+{{ intro }}
+
+{% endif %}
+{% for day, events in days.items() %}
+== {{ day }} ==
+
+{% for ev in events %}
+{{ ev.name }}
+{{ ev.when }}{% if ev.location %} | {{ ev.location }}{% endif %}
+
+{% if ev.blurb %}
+{{ ev.blurb }}
+{% endif %}
+{% if ev.full %}
+This event is full.
+{% endif %}
+{% if ev.button_label %}
+{{ ev.button_label }}: {{ ev.button_url }}
+{% endif %}
+
+{% endfor %}
+{% endfor %}
+{% if closing %}
+{{ closing }}
+
+{% endif %}
+{% if website %}{{ website }}
+{% endif %}
+*|LIST:ADDRESSLINE|*
+Unsubscribe: *|UNSUB|*

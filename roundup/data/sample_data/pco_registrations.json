@@ -1,0 +1,273 @@
+{
+ "data": [
+  {
+   "type": "Signup",
+   "id": "101",
+   "attributes": {
+    "name": "Men's Breakfast",
+    "description": "Pancakes and a devotional.",
+    "archived": false,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/101",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t101"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l1"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "102",
+   "attributes": {
+    "name": "Winter Youth Retreat",
+    "description": "Grades 6-12 overnight retreat.",
+    "archived": false,
+    "at_maximum_capacity": true,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/102",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t102"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l2"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "103",
+   "attributes": {
+    "name": "Newcomers Lunch",
+    "description": "Meet the pastors over lunch.",
+    "archived": false,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/103",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t103"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l1"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "104",
+   "attributes": {
+    "name": "Womens Bible Study Kickoff",
+    "description": "Spring study of Philippians.",
+    "archived": false,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/104",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t104"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l3"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "105",
+   "attributes": {
+    "name": "Baptism Class",
+    "description": "Thinking about baptism? Start here.",
+    "archived": false,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/105",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t105"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l3"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "106",
+   "attributes": {
+    "name": "Fall Festival",
+    "description": "Old event.",
+    "archived": true,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/106",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": [
+      {
+       "type": "SignupTime",
+       "id": "t106"
+      }
+     ]
+    },
+    "signup_location": {
+     "data": {
+      "type": "SignupLocation",
+      "id": "l1"
+     }
+    }
+   }
+  },
+  {
+   "type": "Signup",
+   "id": "107",
+   "attributes": {
+    "name": "Volunteer Interest",
+    "description": "Ongoing.",
+    "archived": false,
+    "at_maximum_capacity": false,
+    "new_registration_url": "https://demochurch.churchcenter.com/registrations/events/107",
+    "logo_url": ""
+   },
+   "relationships": {
+    "signup_times": {
+     "data": []
+    },
+    "signup_location": {
+     "data": null
+    }
+   }
+  }
+ ],
+ "included": [
+  {
+   "type": "SignupTime",
+   "id": "t101",
+   "attributes": {
+    "starts_at": "2027-01-09T14:00:00Z",
+    "ends_at": "2027-01-09T15:30:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupTime",
+   "id": "t102",
+   "attributes": {
+    "starts_at": "2027-01-09T00:00:00Z",
+    "ends_at": "2027-01-10T18:00:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupTime",
+   "id": "t103",
+   "attributes": {
+    "starts_at": "2027-01-03T18:15:00Z",
+    "ends_at": "2027-01-03T19:30:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupTime",
+   "id": "t104",
+   "attributes": {
+    "starts_at": "2027-01-06T01:00:00Z",
+    "ends_at": "2027-01-06T02:30:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupTime",
+   "id": "t105",
+   "attributes": {
+    "starts_at": "2027-01-08T00:30:00Z",
+    "ends_at": "2027-01-08T02:00:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupTime",
+   "id": "t106",
+   "attributes": {
+    "starts_at": "2027-01-04T00:30:00Z",
+    "ends_at": "2027-01-04T02:00:00Z",
+    "all_day": false
+   }
+  },
+  {
+   "type": "SignupLocation",
+   "id": "l1",
+   "attributes": {
+    "name": "Fellowship Hall",
+    "formatted_address": "123 Main St, Springfield, IL"
+   }
+  },
+  {
+   "type": "SignupLocation",
+   "id": "l2",
+   "attributes": {
+    "name": "Camp Wildwood",
+    "formatted_address": ""
+   }
+  },
+  {
+   "type": "SignupLocation",
+   "id": "l3",
+   "attributes": {
+    "name": "Room 204",
+    "formatted_address": ""
+   }
+  }
+ ],
+ "links": {}
+}

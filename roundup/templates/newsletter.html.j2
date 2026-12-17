@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>*|MC:SUBJECT|*</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+  /* Evanston Vineyard 2026 style guide: Royal Blue, Light Cool Gray, Big Caslon + Neue Haas Unica */
+  body { margin:0; padding:0; background:{{ c.gray }}; }
+  a { color:{{ c.blue }}; }
+  @media (max-width:620px) {
+    .px { padding-left:24px !important; padding-right:24px !important; }
+    .h1 { font-size:46px !important; }
+    .ev-name { font-size:24px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:{{ c.gray }};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ c.gray }};">
+<tr><td align="center" style="padding:28px 10px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;">
+
+  <!-- ===== Header: Royal Blue backdrop, wordmark + icon, grid, serif headline ===== -->
+  <tr><td style="background:{{ c.blue }};">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="px" valign="top" style="padding:32px 40px 0 40px;">
+          {% if a.wordmark %}
+          <img src="{{ a.wordmark }}" width="150" alt="{{ church }}" style="display:block;width:150px;height:auto;border:0;">
+          {% else %}
+          <div style="font-family:{{ f.serif }};font-size:24px;line-height:24px;color:#ffffff;text-transform:uppercase;letter-spacing:.5px;">{{ church }}</div>
+          {% endif %}
+        </td>
+        <td align="right" valign="top" style="padding:28px 40px 0 0;" class="px">
+          {% if a.icon %}<img src="{{ a.icon }}" width="52" height="52" alt="" style="display:block;width:52px;height:52px;border:0;">{% endif %}
+        </td>
+      </tr>
+      <tr><td colspan="2" class="px" style="padding:58px 40px 0 40px;">
+        <div class="h1" style="font-family:{{ f.serif }};font-weight:normal;font-size:58px;line-height:54px;color:{{ c.gray }};text-transform:uppercase;letter-spacing:-.5px;">Coming Up</div>
+        <div style="font-family:{{ f.sans }};font-size:15px;line-height:20px;color:#ffffff;text-transform:uppercase;letter-spacing:1.2px;padding-top:14px;">{{ heading }}</div>
+      </td></tr>
+      <tr><td colspan="2" style="padding-top:28px;line-height:0;font-size:0;">
+        {% if a.grid %}<img src="{{ a.grid }}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;">{% else %}<div style="height:24px;"></div>{% endif %}
+      </td></tr>
+    </table>
+  </td></tr>
+
+  {% if intro %}
+  <tr><td class="px" style="padding:34px 40px 6px 40px;font-family:{{ f.sans }};font-size:17px;line-height:26px;color:{{ c.ink }};">{{ intro }}</td></tr>
+  {% endif %}
+
+  <!-- ===== Events, grouped by day ===== -->
+  {% for day, events in days.items() %}
+  <tr><td class="px" style="padding:30px 40px 0 40px;">
+    <div style="border-top:1px solid {{ c.ink }};padding-top:9px;font-family:{{ f.sans }};font-style:italic;font-size:15px;line-height:20px;color:{{ c.ink }};">{{ day }}</div>
+  </td></tr>
+  {% for ev in events %}
+  <tr><td class="px" style="padding:{{ '20px' if loop.first else '36px' }} 40px 6px 40px;">
+    {% if show_images and ev.image_url %}<img src="{{ ev.image_url }}" alt="" width="520" style="display:block;width:100%;max-width:520px;height:auto;margin-bottom:16px;border:0;">{% endif %}
+    <div class="ev-name" style="font-family:{{ f.serif }};font-weight:normal;font-size:27px;line-height:28px;color:{{ c.blue }};text-transform:uppercase;letter-spacing:-.2px;">{{ ev.name }}</div>
+    <div style="font-family:{{ f.sans }};font-size:13px;line-height:19px;color:#4a4d52;text-transform:uppercase;letter-spacing:.8px;padding-top:9px;">{{ ev.when }}{% if ev.location %}&nbsp;&nbsp;&middot;&nbsp;&nbsp;{{ ev.location }}{% endif %}</div>
+    {% if ev.blurb %}<div style="font-family:{{ f.sans }};font-size:16px;line-height:24px;color:{{ c.ink }};padding-top:10px;">{{ ev.blurb }}</div>{% endif %}
+    {% if ev.full %}<div style="font-family:{{ f.sans }};font-size:13px;line-height:18px;color:{{ c.red }};text-transform:uppercase;letter-spacing:.8px;font-weight:bold;padding-top:10px;">This event is full</div>{% endif %}
+    {% if ev.button_label %}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr>
+      <td style="background:{{ c.red if ev.full else c.blue }};border-radius:999px;">
+        <a href="{{ ev.button_url }}" style="display:inline-block;padding:11px 24px;font-family:{{ f.sans }};font-size:13px;line-height:16px;font-weight:bold;color:#ffffff;text-decoration:none;text-transform:uppercase;letter-spacing:1.2px;border-radius:999px;">{{ ev.button_label }}</a>
+      </td></tr></table>
+    {% endif %}
+  </td></tr>
+  {% endfor %}
+  {% endfor %}
+
+  {% if closing %}
+  <tr><td class="px" style="padding:36px 40px 0 40px;font-family:{{ f.sans }};font-size:17px;line-height:26px;color:{{ c.ink }};">{{ closing }}</td></tr>
+  {% endif %}
+  <tr><td style="padding-top:40px;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ===== Footer: Royal Blue band, like the letterhead ===== -->
+  <tr><td class="px" style="background:{{ c.blue }};padding:26px 40px 28px 40px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td valign="middle" style="padding-bottom:14px;">
+        {% if a.footer_wordmark %}
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td valign="middle"><img src="{{ a.footer_wordmark }}" width="104" alt="Vineyard" style="display:block;width:104px;height:auto;border:0;"></td>
+          <td valign="middle" style="padding-left:9px;"><div style="border-left:1px solid #ffffff;padding-left:9px;font-family:{{ f.sans }};font-size:8.5px;line-height:10px;color:#ffffff;text-transform:uppercase;letter-spacing:.3px;">Christian Church<br>of Evanston</div></td>
+        </tr></table>
+        {% else %}
+        <div style="font-family:{{ f.serif }};font-size:18px;color:#ffffff;text-transform:uppercase;">{{ church }}</div>
+        {% endif %}
+      </td>
+    </tr><tr>
+      <td style="font-family:{{ f.sans }};font-size:12px;line-height:19px;color:{{ c.gray }};">
+        {% if website %}<a href="{{ website }}" style="color:#ffffff;font-weight:bold;text-decoration:none;">{{ website_label }}</a><br>{% endif %}
+        *|LIST:ADDRESSLINE|*<br>
+        <a href="*|UPDATE_PROFILE|*" style="color:{{ c.gray }};">Update preferences</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="*|UNSUB|*" style="color:{{ c.gray }};">Unsubscribe</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

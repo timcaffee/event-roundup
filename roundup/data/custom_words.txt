@@ -1,0 +1,10 @@
+# Words the spell checker should accept (one per line, lowercase).
+# Add your ministry names, slang and church vocabulary here.
+childcare
+devotional
+potluck
+churchcenter
+vbs
+awana
+youth
+kickoff

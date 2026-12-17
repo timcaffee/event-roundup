@@ -95,8 +95,11 @@ Each event gets points. Events with enough points are pre-ticked:
 | Multi-day event (+1) | Only on Google Calendar (−2) |
 | You included it last time (+5) | No description (−1), you left it out last time (−6) |
 
-The list also includes open signups in Registrations that aren't on PCO Calendar, and events that are
-only on Google Calendar, so nothing gets missed. If you include one of those, the report flags it for a second look.
+Nothing in PCO Calendar is dropped without telling you. Events that are **hidden from Church Center**,
+**pending approval** or **canceled** still appear in the list, unticked, with the reason in red. Tick
+one to include it anyway. Hidden and pending events you've included before are ticked again
+automatically, but canceled ones never are. The list also includes open signups in Registrations that
+aren't on PCO Calendar, and events that are only on Google Calendar, so nothing gets missed. If you include one of those, the report flags it for a second look.
 
 The app remembers what you include or leave out, by event name, and suggests the same next time. Change the
 "internal" words or clear the remembered choices in **Settings → Checks**. The proof report lists the

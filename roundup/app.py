@@ -27,7 +27,7 @@ from . import suggest
 from .pipeline import data_dir, gather, run
 from .textutil import fmt
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 IDLE_LIMIT = 15 * 60
 log = logging.getLogger("roundup.app")
 

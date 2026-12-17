@@ -10,8 +10,8 @@ days_ahead: 7                  # default length when you don't pick an end date
 include_events_without_registration: true   # false = only events with a signup link
 
 pco_calendar:
-  only_church_center_visible: true   # skip events hidden from Church Center
-  only_approved: true                # skip events still pending approval
+  only_church_center_visible: true   # list events hidden from Church Center, but don't pre-tick them
+  only_approved: true                # same for events pending approval
 
 # When the same event has a different name in another app, map it here.
 # Left side: any app's name. Right side: the name it should be treated as.

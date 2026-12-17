@@ -267,8 +267,8 @@ button.mini:hover{border-color:var(--blue);color:var(--blue)}
       <div class="field"><label>Default number of days</label><input type="number" min="1" max="60" data-path="config.days_ahead" data-kind="int"></div>
     </div>
     <label class="check"><input type="checkbox" data-path="config.include_events_without_registration"> Include events that don't have registration</label>
-    <label class="check"><input type="checkbox" data-path="config.pco_calendar.only_church_center_visible"> Skip events hidden from Church Center</label>
-    <label class="check"><input type="checkbox" data-path="config.pco_calendar.only_approved"> Skip events still pending approval</label>
+    <label class="check"><input type="checkbox" data-path="config.pco_calendar.only_church_center_visible"> Don't pre-tick events hidden from Church Center</label>
+    <label class="check"><input type="checkbox" data-path="config.pco_calendar.only_approved"> Don't pre-tick events that are pending approval</label>
   </div>
 
   <div class="card">
@@ -542,7 +542,9 @@ function renderPicks() {
     });
   }
   const nsug = cs.filter(c => c.suggested).length;
+  const nflag = cs.filter(c => c.skip_reason).length;
   $("#p-sub").textContent = `${found.window[0]} – ${found.window[1]} · ${cs.length} found, ${nsug} suggested` +
+    (nflag ? ` · ${nflag} hidden, pending or canceled in PCO (listed, not ticked)` : "") +
     (found.sample ? " · sample data" : "");
   $("#p-remember").innerHTML = found.remembered
     ? ` Your earlier choices for ${found.remembered} event names are taken into account. <button class="link" id="forget">Forget them</button>`

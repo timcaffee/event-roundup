@@ -23,7 +23,7 @@ DEFAULTS = {
     "weights": {
         "base": 1, "registration_open": 3, "registration_full": -2, "featured": 2,
         "has_description": 1, "no_description": -1, "multi_day": 1, "routine": -4,
-        "internal": -5, "signup_only": 0, "google_only": -2, "past_include": 5, "past_exclude": -6,
+        "internal": -5, "signup_only": 0, "skipped_in_pco": -8, "canceled": -30, "google_only": -2, "past_include": 5, "past_exclude": -6,
     },
 }
 
@@ -56,7 +56,7 @@ class Candidate:
             "full": bool(self.item.signup and self.item.signup.full),
             "on": {"pco": self.origin == "pco", "google": bool(self.item.google) or self.origin == "google",
                    "registrations": bool(self.item.signup) or self.origin == "signup"},
-            "score": self.score, "suggested": self.suggested,
+            "score": self.score, "suggested": self.suggested, "skip_reason": p.skip_reason,
             "reasons": [{"sign": s, "text": t} for s, t in self.reasons],
         }
 
@@ -107,6 +107,8 @@ def score(cands: list[Candidate], cfg: dict, counts: dict[str, int],
                 pts += points
                 why.append(("+" if points > 0 else "-", text))
 
+        if p.skip_reason:
+            add(w["canceled"] if p.skip_reason.startswith("Canceled") else w["skipped_in_pco"], p.skip_reason)
         full = bool(item.signup and item.signup.full)
         if item.registration_url and not full:
             add(w["registration_open"], "Registration is open")
@@ -141,7 +143,9 @@ def score(cands: list[Candidate], cfg: dict, counts: dict[str, int],
             add(w["past_exclude"], "You left it out last time")
 
         c.score, c.reasons = pts, why
-        c.suggested = pts >= sc["threshold"] and not (only_with_reg and not item.registration_url)
+        c.suggested = ((pts >= sc["threshold"] or (past == "include" and p.skip_reason))
+                       and not (only_with_reg and not item.registration_url)
+                       and not p.skip_reason.startswith("Canceled"))
     return cands
 
 

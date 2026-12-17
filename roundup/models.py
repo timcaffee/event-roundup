@@ -24,7 +24,8 @@ class Event:
     archived: bool = False
     full: bool = False
     featured: bool = False         # PCO Calendar "featured" flag
-    series_id: str = ""            # PCO event id / Google UID shared by every occurrence
+    series_id: str = ""
+    skip_reason: str = ""          # e.g. "Hidden from Church Center": shown, but not ticked by default            # PCO event id / Google UID shared by every occurrence
     raw: dict = field(default_factory=dict, repr=False)
 
     @property

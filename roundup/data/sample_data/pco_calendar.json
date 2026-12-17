@@ -2,6 +2,65 @@
  "data": [
   {
    "type": "EventInstance",
+   "id": "9007",
+   "attributes": {
+    "starts_at": "2027-01-07T00:30:00Z",
+    "ends_at": "2027-01-07T02:00:00Z",
+    "all_day_event": false,
+    "location": "Fellowship Hall",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9007"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "7"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9008",
+   "attributes": {
+    "starts_at": "2027-01-04T00:00:00Z",
+    "ends_at": "2027-01-04T01:30:00Z",
+    "all_day_event": false,
+    "location": "Sanctuary",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9008"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "8"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
+   "id": "9009",
+   "attributes": {
+    "starts_at": "2027-01-05T00:00:00Z",
+    "ends_at": "2027-01-05T01:00:00Z",
+    "all_day_event": false,
+    "location": "Room 201",
+    "church_center_url": "https://demochurch.churchcenter.com/calendar/event/9009",
+    "canceled": true,
+    "canceled_at": "2026-12-10T15:00:00Z"
+   },
+   "relationships": {
+    "event": {
+     "data": {
+      "type": "Event",
+      "id": "9"
+     }
+    }
+   }
+  },
+  {
+   "type": "EventInstance",
    "id": "9001",
    "attributes": {
     "starts_at": "2027-01-03T16:30:00Z",
@@ -193,6 +252,45 @@
     "approval_status": "A",
     "image_url": "",
     "featured": true
+   }
+  },
+  {
+   "type": "Event",
+   "id": "7",
+   "attributes": {
+    "name": "Prayer Night",
+    "summary": "",
+    "description": "An evening of worship and prayer for the new year.",
+    "registration_url": "",
+    "visible_in_church_center": false,
+    "approval_status": "A",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "8",
+   "attributes": {
+    "name": "Worship Night",
+    "summary": "",
+    "description": "Join the band for a night of worship.",
+    "registration_url": "",
+    "visible_in_church_center": true,
+    "approval_status": "P",
+    "image_url": ""
+   }
+  },
+  {
+   "type": "Event",
+   "id": "9",
+   "attributes": {
+    "name": "Finance Class",
+    "summary": "",
+    "description": "A six-week class on budgeting.",
+    "registration_url": "",
+    "visible_in_church_center": true,
+    "approval_status": "A",
+    "image_url": ""
    }
   }
  ],

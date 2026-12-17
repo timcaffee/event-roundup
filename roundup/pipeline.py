@@ -154,10 +154,16 @@ def gather(cfg: dict, secrets: dict, *, start: str | None = None, end: str | Non
     pco_all = pco.fetch_calendar(client, win_start, scan_end, tz, cfg.get("pco_calendar") or {})
     progress("Reading Planning Center Registrations\u2026")
     signups = pco.fetch_signups(client, win_start, win_end, tz)
-    pco_events, google_events = inside(pco_all), inside(google_all)
+    overlaps = lambda e: e.starts_at < win_end and (e.ends_at or e.starts_at) > win_start
+    pco_events = [e for e in pco_all if overlaps(e) or win_start <= e.starts_at < win_end]
+    google_events = inside(google_all)
     counts = {"pco": len(pco_events), "google": len(google_events), "signups": len(signups)}
     progress(f"Found {counts['pco']} PCO Calendar, {counts['google']} Google Calendar, "
              f"{counts['signups']} Registrations items")
+    from collections import Counter
+    flagged = Counter(e.skip_reason for e in pco_events if e.skip_reason)
+    if flagged:
+        progress("  Not pre-ticked: " + ", ".join(f"{n} {r[0].lower() + r[1:]}" for r, n in flagged.items()))
 
     vcfg = dict(cfg.get("checks") or {})
     if not google_events:
@@ -196,11 +202,18 @@ def run(cfg: dict, secrets: dict, *, out_root: Path, start: str | None = None, e
     else:
         only_reg = not cfg.get("include_events_without_registration", True)
         chosen = {c.key for c in g.candidates
-                  if c.origin == "pco" and not (only_reg and not c.item.registration_url)}
+                  if c.origin == "pco" and not c.item.primary.skip_reason
+                  and not (only_reg and not c.item.registration_url)}
     picked = [c for c in g.candidates if c.key in chosen]
     left_out = [c for c in g.candidates if c.key not in chosen]
     items = [c.item for c in picked]
     for c in picked:
+        reason = c.item.primary.skip_reason
+        if reason:
+            c.item.issues.append(Issue("error" if reason.startswith("Canceled") else "warning", "pco_flagged",
+                                       f"{reason}, but included in the email", c.item.primary.name))
+            if reason == "Hidden from Church Center":
+                c.item.primary.public_url = ""   # its Church Center page isn't public
         if c.origin == "signup":
             c.item.issues.append(Issue("warning", "signup_only_included",
                                        "Included from Registrations, but it isn't on PCO Calendar", c.item.primary.name))

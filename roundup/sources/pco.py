@@ -10,7 +10,7 @@ resolve `included` records by (type, id).
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Iterator
 from zoneinfo import ZoneInfo
 
@@ -65,44 +65,110 @@ def _dt(value, tz: ZoneInfo) -> datetime | None:
     return dtparser.isoparse(value).astimezone(tz)
 
 
+def _iso_utc(dt: datetime) -> str:
+    return dt.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _calendar_pages(client: PCOClient, start: datetime, end: datetime):
+    """Yield one page of (instance, included_index) pairs at a time.
+
+    First asks Planning Center for just the date range. If it won't take that query,
+    falls back to every not-yet-ended instance in date order.
+    """
+    ranged = {"include": "event", "order": "starts_at", "per_page": 100,
+              "where[ends_at][gte]": _iso_utc(start), "where[starts_at][lt]": _iso_utc(end)}
+    fallback = {"filter": "future", "include": "event", "order": "starts_at", "per_page": 100}
+    for params in (ranged, fallback):
+        page, page_index, first = [], None, True
+        try:
+            for rec, index in client.paged("/calendar/v2/event_instances", params):
+                if first and params is ranged:
+                    first = False
+                    ends = (rec.get("attributes") or {}).get("ends_at")
+                    if ends and dtparser.isoparse(ends) < start - timedelta(days=1):
+                        log.info("Planning Center ignored the date-range query; scanning upcoming events instead")
+                        break  # go to the fallback below
+                if index is not page_index and page:
+                    yield page
+                    page = []
+                page_index = index
+                page.append((rec, index))
+            else:
+                if page:
+                    yield page
+                if page_index is not None or params is fallback:
+                    return
+                # nothing came back from the ranged query: double-check the slow way
+        except requests.HTTPError as exc:
+            if params is fallback or exc.response is None or exc.response.status_code not in (400, 422):
+                raise
+            log.info("Planning Center didn't accept the date-range query; scanning upcoming events instead")
+
+
+def skip_reason(inst_attrs: dict, event_attrs: dict, cfg: dict) -> str:
+    """Why an event shouldn't be suggested by default ('' = no reason)."""
+    if inst_attrs.get("canceled") or inst_attrs.get("canceled_at"):
+        return "Canceled in PCO Calendar"
+    status = event_attrs.get("approval_status")
+    if cfg.get("only_approved", True) and status not in (None, "A"):
+        return {"P": "Pending approval in PCO Calendar", "R": "Rejected in PCO Calendar"}.get(
+            status, f"Not approved in PCO Calendar ({status})")
+    if cfg.get("only_church_center_visible", True) and event_attrs.get("visible_in_church_center") is False:
+        return "Hidden from Church Center"
+    return ""
+
+
 def fetch_calendar(client: PCOClient, start: datetime, end: datetime, tz: ZoneInfo,
                    cfg: dict) -> list[Event]:
-    """Event instances from PCO Calendar between start and end."""
-    only_visible = cfg.get("only_church_center_visible", True)
-    only_approved = cfg.get("only_approved", True)
-    params = {"filter": "future", "include": "event", "order": "starts_at", "per_page": 100}
+    """Every event instance in PCO Calendar that overlaps [start, end).
+
+    Nothing is silently dropped: events that are canceled, pending approval or hidden from
+    Church Center come back with `skip_reason` set, so the app can show them unticked.
+    """
     events: list[Event] = []
-    for inst, index in client.paged("/calendar/v2/event_instances", params):
-        a = inst["attributes"]
-        starts = _dt(a.get("starts_at"), tz)
-        if starts is None or starts < start:
-            continue
-        if starts >= end:
-            break  # ordered by starts_at, nothing later is in range
-        parent = next((index.get(k) for k in _rel_ids(inst, "event") if k in index), None)
-        ea = (parent or {}).get("attributes", {})
-        if only_visible and ea.get("visible_in_church_center") is False:
-            continue
-        if only_approved and ea.get("approval_status") not in (None, "A"):
-            continue
-        events.append(Event(
-            source="pco_calendar",
-            source_id=inst["id"],
-            name=(ea.get("name") or a.get("name") or "").strip(),
-            starts_at=starts,
-            ends_at=_dt(a.get("ends_at"), tz),
-            all_day=bool(a.get("all_day_event")),
-            location=(a.get("location") or "").strip(),
-            description=html_to_text(ea.get("description")),
-            summary=html_to_text(ea.get("summary")),
-            registration_url=(ea.get("registration_url") or "").strip(),
-            image_url=ea.get("image_url") or "",
-            public_url=a.get("church_center_url") or "",
-            featured=bool(ea.get("featured")),
-            series_id=f"pco:{(parent or {}).get('id', '')}",
-            raw={"instance": inst, "event": parent},
-        ))
-    return events
+    seen: set[str] = set()
+    for page in _calendar_pages(client, start, end):
+        in_order, prev, last_start = True, None, None
+        for inst, index in page:
+            a = inst["attributes"]
+            starts = _dt(a.get("starts_at"), tz)
+            if starts is None:
+                continue
+            if prev and starts < prev:
+                in_order = False
+            prev = last_start = starts
+            ends = _dt(a.get("ends_at"), tz)
+            # overlap, so events already under way (a retreat that began Friday) are kept
+            if not (starts < end and (ends or starts) > start) and not (start <= starts < end):
+                continue
+            if inst["id"] in seen:
+                continue
+            seen.add(inst["id"])
+            parent = next((index.get(k) for k in _rel_ids(inst, "event") if k in index), None)
+            ea = (parent or {}).get("attributes", {})
+            events.append(Event(
+                source="pco_calendar",
+                source_id=inst["id"],
+                # an instance can be renamed on its own; it defaults to the event's name
+                name=(a.get("name") or ea.get("name") or "").strip(),
+                starts_at=starts,
+                ends_at=ends,
+                all_day=bool(a.get("all_day_event")),
+                location=(a.get("location") or "").strip(),
+                description=html_to_text(ea.get("description")),
+                summary=html_to_text(ea.get("summary")),
+                registration_url=(ea.get("registration_url") or "").strip(),
+                image_url=ea.get("image_url") or "",
+                public_url=a.get("church_center_url") or "",
+                featured=bool(ea.get("featured")),
+                series_id=f"pco:{(parent or {}).get('id', '')}",
+                skip_reason=skip_reason(a, ea, cfg),
+                raw={"instance": inst, "event": parent},
+            ))
+        # Only stop early when this whole page was in date order and has passed the end date.
+        if in_order and last_start is not None and last_start >= end:
+            break
+    return sorted(events, key=lambda e: e.starts_at)
 
 
 def _location_text(loc: dict | None) -> str:

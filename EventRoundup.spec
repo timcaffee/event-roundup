@@ -30,8 +30,8 @@ if sys.platform == "darwin":
         icon="assets/icon.icns",
         bundle_identifier="org.evanstonvineyard.eventroundup",
         info_plist={
-            "CFBundleShortVersionString": "1.2.0",
-            "CFBundleVersion": "1.2.0",
+            "CFBundleShortVersionString": "1.3.0",
+            "CFBundleVersion": "1.3.0",
             "LSUIElement": False,
             "NSHighResolutionCapable": True,
         },

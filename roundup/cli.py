@@ -29,7 +29,7 @@ def load_env(path: Path) -> None:
     """Minimal .env reader (KEY=value lines). Real environment variables win."""
     if not path.exists():
         return
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     load_env(ROOT / ".env")
     cfg_path = Path(args.config)
     if cfg_path.exists():
-        cfg = yaml.safe_load(cfg_path.read_text()) or {}
+        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
     else:
         print("config.yaml not found; using the defaults")
         cfg = default_config()
@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
             ap.error("--days must be 1 or more")
         cfg["days_ahead"] = args.days
     words_file = ROOT / "custom_words.txt"
-    extra = words_file.read_text().splitlines() if words_file.exists() else []
+    extra = words_file.read_text(encoding="utf-8").splitlines() if words_file.exists() else []
 
     if args.suggest:
         from .pipeline import gather
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
 
     cache_file = ROOT / "output" / ".mailchimp_assets.json"
     try:
-        cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+        cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
     except ValueError:
         cache = {}
     try:
@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if res.asset_cache != cache:
         cache_file.parent.mkdir(parents=True, exist_ok=True)
-        cache_file.write_text(json.dumps(res.asset_cache, indent=2))
+        cache_file.write_text(json.dumps(res.asset_cache, indent=2), encoding="utf-8")
 
     print(f"\nSubject: {res.rendered.subject}")
     print(f"{len(res.items)} events | {len(res.errors)} errors | {len(res.warnings)} warnings")

@@ -24,9 +24,9 @@ jobs:
             artifact: EventRoundup-Mac-Intel.zip
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -36,7 +36,7 @@ jobs:
           pip install -r requirements.txt pyinstaller tzdata pytest
 
       - name: Test
-        run: python -m pytest -q
+        run: python -X warn_default_encoding -W error::EncodingWarning -m pytest -q
 
       - name: Build
         run: pyinstaller --noconfirm EventRoundup.spec
@@ -52,7 +52,7 @@ jobs:
           codesign --force --deep --sign - "dist/Event Roundup.app"
           ditto -c -k --keepParent "dist/Event Roundup.app" "${{ matrix.artifact }}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.artifact }}
@@ -61,7 +61,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           path: out
           merge-multiple: true

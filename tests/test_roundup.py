@@ -172,7 +172,7 @@ def test_run_with_selection(tmp_path):
     assert sorted(i.primary.name for i in res.items) == ["Baptism Class", "Sunday Worship"]
     assert "Baptism Class" in res.rendered.plain and "Men's Breakfast" not in res.rendered.plain
     assert "/registrations/events/105" in res.rendered.plain   # signup-only event keeps its link
-    assert "Not included" in (res.out_dir / "report.html").read_text()
+    assert "Not included" in (res.out_dir / "report.html").read_text(encoding="utf-8")
     mem = suggest.remember({}, res.candidates, set(keys))
     assert mem["baptism class"] == "include" and mem["mens breakfast"] == "exclude"
     # default behaviour unchanged: every PCO Calendar event

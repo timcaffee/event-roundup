@@ -303,7 +303,7 @@ def _existing_instance() -> str | None:
     if not lock.exists():
         return None
     try:
-        info = json.loads(lock.read_text())
+        info = json.loads(lock.read_text(encoding="utf-8"))
         url = f"http://127.0.0.1:{info['port']}/{info['token']}"
         with urllib.request.urlopen(url + "/api/ping", timeout=2) as r:
             if json.loads(r.read()).get("app") == "event-roundup":

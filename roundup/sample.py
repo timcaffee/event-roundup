@@ -27,5 +27,5 @@ class SampleSession:
     def get(self, url, params=None, timeout=None):
         for path, fname in self.ROUTES.items():
             if url.endswith(path):
-                return _Resp(json.loads((self.folder / fname).read_text()))
+                return _Resp(json.loads((self.folder / fname).read_text(encoding="utf-8")))
         raise ValueError(f"No sample data for {url}")
